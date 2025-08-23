@@ -6,9 +6,10 @@ using System.Threading.Tasks;
 
 namespace UniversityManagement.Models
 {
-    internal class Teacher
+    internal class Teacher:BaseEntity
     {
-        enum Name { };
-        enum Subject { };
+        public string Name { get; set; }
+
+        public Subject Subject { get; set; }
     }
 }

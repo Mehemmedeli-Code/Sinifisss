@@ -7,17 +7,15 @@ using System.Threading.Tasks;
 
 namespace UniversityManagement.Models
 {
-    internal static class BaseEntity
+    internal class BaseEntity
     {
-        public static int ID { get; set; }
+        public int ID { get; set; } = 0;
 
-        public static void IDCheck(int id)
+        public static int Count { get; set; } = 0;
+
+        public void Baseentity()
         {
-            ID = id;
-            for (int i = 0; i < ID; i++)
-            {
-                i = i + 1;
-            }
+            ID = ++Count;
         }
 
 

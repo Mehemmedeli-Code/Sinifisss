@@ -36,13 +36,19 @@ namespace UniversityManagement.Models
         {
             foreach (Group group in groups)
             {
-                Console.WriteLine($"{groups}");
+                Console.WriteLine($"{group}");
             }
         }
 
         public void GroupsLongerThan(int years)
         {
-
+            foreach(Group group in groups)
+            {
+                if(group.EndDate.Year > years)
+                {
+                    Console.WriteLine(group.Name);
+                }
+            }
         }
     }
 }

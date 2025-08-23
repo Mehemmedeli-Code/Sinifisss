@@ -6,11 +6,12 @@ using System.Threading.Tasks;
 
 namespace UniversityManagement.Models
 {
-    enum Subject
+    internal enum Subject
     {
         Geography,
         Physics,
-        History
+        History,
+        Math
     }
 
 }

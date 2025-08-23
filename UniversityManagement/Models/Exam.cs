@@ -7,30 +7,22 @@ using System.Threading.Tasks;
 
 namespace UniversityManagement.Models
 {
-    internal class Exam
+    internal class Exam:BaseEntity
     {
         public string Subject { get; set; }
         public string Teacher { get; set; }
-        public DateTime StartDate { get; set; }
+        public DateTime StartDate { get; set; }= DateTime.Now;
         public int DurationInMinutes { get; set; }
-        public DateTime EndDate { get; set; }
+        public DateTime EndDate { get { return StartDate.AddMinutes(DurationInMinutes); } }
 
         public Dictionary<Student, int> grades { get; set; }
 
 
 
-
-
-
-
-
-
-
-
-        public int AddGrade(Student student, int grade)
+        public void AddGrade(Student student, int grade)
         {
             grades.Add(student, grade);
-            return grade;
+            
         }
 
 
@@ -38,20 +30,13 @@ namespace UniversityManagement.Models
 
 
 
-        public int UpdateGrade(Student student, int grade)
+        public void UpdateGrade(Student student, int grade)
         {
             if (!grades.ContainsKey(student))
             {
                 grades.Add(student, grade);
-                Console.WriteLine($"{student.Name} bali {grade} qeder artdi");
-                return grade;
             }
-            return grades[student];
         }
-
-
-
-
     }
 }
 

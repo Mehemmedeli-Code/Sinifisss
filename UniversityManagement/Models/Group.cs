@@ -6,7 +6,7 @@ using System.Threading.Tasks;
 
 namespace UniversityManagement.Models
 {
-    internal class Group
+    internal class Group:BaseEntity
     {
 
         public string Name { get; set; }
